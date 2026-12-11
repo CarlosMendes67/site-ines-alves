@@ -2,7 +2,9 @@
 
 Website for **Inês Alves**, who does nails and beauty treatments in Mire de Tibães, Braga. Clients see her work, services and prices, and book a free slot in her calendar without a phone call.
 
-> This repository publishes the project page only. The website's source code is private. The live link will be added once the site is online.
+**Live at [www.inesalves.pt](https://www.inesalves.pt)** since December 2026.
+
+> This repository publishes the project page only. The website's source code is private.
 
 <p align="center"><img src="img/ines-desktop.png" alt="Home page of the Inês Alves website on desktop" width="85%"/></p>
 
@@ -30,6 +32,7 @@ She manages everything in the calendar she already uses: create an event to bloc
 
 ### See it
 
+- Live website: https://www.inesalves.pt
 - Project page (Portuguese): https://carlosmendes67.github.io/site-ines-alves
 - Inês Alves on Instagram: https://www.instagram.com/ines.alves.esthetician/
 
