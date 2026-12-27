@@ -6,12 +6,28 @@
 <title>Site Inês Alves · Projeto de site com marcações online</title>
 <meta name="description" content="Projeto: site para um negócio de unhas em Braga, com marcações online ligadas à Google Agenda. Feito por Carlos Mendes.">
 <meta name="theme-color" content="#f6f0ea">
+<link rel="canonical" href="https://carlosmendes67.github.io/site-ines-alves/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Um site que marca clientes sozinho">
+<meta property="og:description" content="Site com marcações online para um negócio de unhas em Braga, ligado à agenda que ela já usava.">
+<meta property="og:url" content="https://carlosmendes67.github.io/site-ines-alves/">
+<meta property="og:image" content="https://carlosmendes67.github.io/site-ines-alves/assets/partilha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Página inicial do site da Inês Alves, no computador">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSerif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* Mesmas cores e letras do site da Inês: leite, cereja e moca; Instrument Serif nos títulos, Geist no texto. */
-:root{--bg:#f6f0ea;--paper:#fffaf6;--ink:#1c1315;--muted:#6c5b5e;--line:#e7dbd4;--cherry:#5a1424;--soft:#f6e2df;--mocha:#8a5a3c;
+:root{--bg:#f6f0ea;--paper:#fffaf6;--ink:#1c1315;--muted:#6c5b5e;--line:#e7dbd4;--cherry:#5a1424;--soft:#f6e2df;--mocha:#8a5a3c;--claro:#fff7f3;--sombra:rgba(28,19,21,.35);
 --display:"Instrument Serif","Times New Roman",serif;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+a,button,label{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip}
 .band{padding:clamp(40px,6vw,96px) 20px}
 .wrap{max-width:1120px;margin:0 auto}
@@ -23,19 +39,18 @@ h3{font-size:17px;font-weight:600}
 p{margin:0}
 a{color:var(--cherry)}
 a:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
-.etiqueta{display:inline-block;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:5px 14px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .hero{display:flex;flex-direction:column;gap:22px;align-items:center;text-align:center}
 .lead{font-size:18px;color:var(--muted);max-width:36em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--cherry);color:#fff7f3;font-weight:600;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;background:var(--cherry);color:var(--claro);font-weight:600;text-decoration:none}
 .btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .estado{font-size:14px;color:var(--muted)}
 .ecras{display:grid;gap:20px;align-items:end;margin-top:48px}
-.ecras figure{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px;box-shadow:0 20px 40px -24px rgba(28,19,21,.35)}
+.ecras figure{margin:0;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:10px;box-shadow:0 20px 40px -24px var(--sombra)}
 .ecras img{display:block;width:100%;height:auto;border-radius:10px}
 .ecras figcaption{padding:10px 6px 2px;font-size:13px;color:var(--muted)}
 .mob{max-width:300px;justify-self:center}
-@media (min-width:860px){.ecras{grid-template-columns:1fr 280px}}
+@media (min-width:860px){.ecras{grid-template-columns:minmax(0,1fr) 280px}}
 .faixa{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .grelha{display:grid;gap:16px;margin-top:28px}
 @media (min-width:700px){.grelha{grid-template-columns:repeat(3,minmax(0,1fr))}.duas{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -48,6 +63,42 @@ a:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
 footer{padding:22px 20px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{color:var(--muted)}
+/* a agenda e o site, lado a lado */
+.agenda-site{display:grid;gap:36px;margin-top:36px}
+.agenda-site h3{font-size:20px}
+.agenda-site h3+p{margin-top:4px;color:var(--muted)}
+.dia{position:relative;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.dia ol{list-style:none;margin:0;padding:0}
+.dia li{height:44px;border-bottom:1px solid var(--line)}
+.dia li:last-child{border:0}
+.dia li>button{display:flex;align-items:center;width:100%;height:100%;padding:0 14px;border:0;background:none;color:var(--muted);font:500 15px var(--body);font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}
+.dia li>button:hover{background:var(--soft);color:var(--ink)}
+.ev{position:absolute;left:74px;right:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;border:0;border-radius:9px;background:var(--cherry);color:var(--claro);font:600 15px/1.25 var(--body);text-align:left;cursor:pointer;animation:entrar .32s cubic-bezier(.16,1,.3,1)}
+.ev span{font-weight:400;font-size:14px}
+.ev.fixo{background:var(--line);color:var(--ink);cursor:default}
+.ev.site{background:var(--mocha)}
+button.ev:hover{filter:brightness(1.15)}
+@keyframes entrar{from{transform:scale(.94);opacity:0}}
+:is(.dia,.escolha,.horas) :focus-visible{outline:3px solid var(--cherry);outline-offset:2px;z-index:2}
+.dia li>button:focus-visible{outline-offset:-3px}
+.cliente{align-self:start;border:1px solid var(--line);border-radius:22px;background:var(--bg);padding:clamp(18px,3vw,28px)}
+@media (min-width:860px){.cliente{position:sticky;top:20px}}
+.escolha{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;border:0}
+.escolha legend{padding:0;margin-bottom:8px;font-weight:600}
+.escolha input{position:absolute;opacity:0}
+.escolha span,.horas button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1px solid var(--muted);border-radius:999px;background:var(--paper);color:var(--ink);font:600 16px var(--body);cursor:pointer}
+.escolha :checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.escolha :focus-visible+span{outline:3px solid var(--cherry);outline-offset:2px}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:22px;align-content:start;min-height:208px}
+.horas button{padding:0;font-variant-numeric:tabular-nums}
+.horas button:hover{background:var(--cherry);border-color:var(--cherry);color:var(--claro)}
+.recado{justify-self:center;margin:0;padding:12px 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;text-align:center}
+.recado.novo{position:sticky;bottom:14px;z-index:3}
+.cliente+.recado{margin-top:-8px}
+@media (max-width:859px){.recado{border-radius:18px}}
+@media (min-width:860px){.agenda-site{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}.recado{grid-column:1/-1}}
+.agenda-site+.estado{margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
@@ -55,7 +106,6 @@ footer a{color:var(--muted)}
 <main class="band">
   <div class="wrap">
     <div class="hero">
-      <span class="etiqueta">Projeto · 2026 · Online</span>
       <h1>Um site que <em>marca clientes</em> sozinho.</h1>
       <p class="lead">Site para a Inês Alves, que faz unhas e estética em Mire de Tibães, Braga. As clientes veem os trabalhos, os serviços e os preços, e marcam online numa hora livre da agenda dela.</p>
       <div class="btns">
@@ -66,25 +116,41 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="ecras">
-      <figure><img src="img/ines-desktop.png" width="1440" height="900" alt="Página inicial do site da Inês Alves no computador: título «Unhas que são só suas.», botões para marcar online e fotografias de trabalhos."><figcaption>Página inicial no computador.</figcaption></figure>
-      <figure class="mob"><img src="img/ines-mobile.png" width="780" height="1688" alt="A mesma página inicial no telemóvel."><figcaption>No telemóvel.</figcaption></figure>
+      <figure><img src="img/ines-desktop.webp" width="1440" height="900" fetchpriority="high" alt="Página inicial do site da Inês Alves no computador: título «Unhas que são só suas.», botões para marcar online e fotografias de trabalhos."><figcaption>Página inicial no computador.</figcaption></figure>
+      <figure class="mob"><img src="img/ines-mobile.webp" width="620" height="1342" alt="A mesma página inicial no telemóvel."><figcaption>No telemóvel.</figcaption></figure>
     </div>
   </div>
 </main>
 
 <section class="band faixa">
   <div class="wrap">
-    <h2>Marcações <em>sem painel novo</em> para aprender</h2>
-    <div class="grelha">
-      <div class="cartao"><span class="n" aria-hidden="true">1</span><h3>Só horas livres</h3><p>O site lê a Google Agenda da Inês e mostra apenas as horas em que ela está disponível.</p></div>
-      <div class="cartao"><span class="n" aria-hidden="true">2</span><h3>Marcação confirmada</h3><p>A marcação passa logo a evento na agenda, e a Inês recebe um email com o nome, o serviço, o dia e a hora.</p></div>
-      <div class="cartao"><span class="n" aria-hidden="true">3</span><h3>Confirmação por WhatsApp</h3><p>A cliente vê «Marcação confirmada» e um botão que abre o WhatsApp com a mensagem já escrita.</p></div>
+    <h2>A agenda dela manda no site</h2>
+    <p class="lead" style="margin-top:12px">Experimente. Toque numa hora da agenda para a ocupar, ou marque pelo lado da cliente.</p>
+    <div class="agenda-site">
+      <div>
+        <h3>O que a Inês vê</h3>
+        <p>Quinta-feira, na Google Agenda</p>
+        <div class="dia" id="dia"><ol id="meias"></ol></div>
+      </div>
+      <div class="cliente">
+        <h3>O que a cliente vê</h3>
+        <p>Só as horas em que o serviço cabe</p>
+        <fieldset class="escolha">
+          <legend>Serviço</legend>
+          <label><input type="radio" name="servico" value="60" data-nome="Verniz de gel" checked><span>Verniz de gel, 1 h</span></label>
+          <label><input type="radio" name="servico" value="120" data-nome="Aumento em gel"><span>Aumento em gel, 2 h</span></label>
+        </fieldset>
+        <div class="horas" id="horas" role="group" aria-label="Horas livres"></div>
+      </div>
+      <p class="recado" id="recado" role="status"></p>
     </div>
+    <p class="estado">Demonstração com marcações inventadas. Usa a mesma regra do site e não toca na agenda verdadeira.</p>
     <div class="grelha duas">
       <div class="cartao">
         <h3>A Inês gere tudo na agenda que já usa</h3>
         <ul>
-          <li>Para bloquear uma hora (almoço, folga, cliente de fora), cria um evento.</li>
+          <li>Para bloquear uma hora (folga, cliente de fora), cria um evento.</li>
+          <li>Cada marcação do site entra na agenda e chega-lhe um email.</li>
           <li>Para desmarcar, apaga o evento, e a hora volta a ficar livre no site.</li>
         </ul>
       </div>
@@ -113,9 +179,70 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <p>© 2026 Carlos Mendes. Fotografias e marca: Inês Alves.</p>
     <p>Esta página não usa cookies nem estatísticas. Está alojada no GitHub Pages, que pode registar o endereço IP de quem a visita.</p>
-    <a href="https://carlosmendes67.github.io/assistente-orcamentos">Ver também: Assistente de Orçamentos</a>
+    <nav aria-label="Outros projetos"><a href="https://carlosmendes67.github.io/assistente-orcamentos/">Assistente de Orçamentos</a> &nbsp; <a href="https://carlosmendes67.github.io/site-imperium/">IMPERIUM</a> &nbsp; <a href="https://carlosmendes67.github.io/site-fitapp/">FitApp</a></nav>
   </div>
 </footer>
+
+<script>
+// Horário de quinta-feira e pausa de almoço, em minutos desde as 00:00, como no site.
+const ABRE = 570, FECHA = 1170, ALMOCO = { de: 780, ate: 840, nome: 'Almoço', fixo: true };
+const $ = id => document.getElementById(id);
+const hora = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+let eventos = [ALMOCO, { de: 630, ate: 720, nome: 'Manutenção de gel' }, { de: 930, ate: 990, nome: 'Folga' }];
+const livre = (de, ate) => de >= ABRE && ate <= FECHA && eventos.every(e => ate <= e.de || de >= e.ate);
+
+// Em cada intervalo livre, a 1.ª hora é a seguir à marcação anterior; depois, de 30 em 30 minutos.
+function horasLivres(min) {
+  const saida = []; let de = ABRE;
+  for (const e of [...eventos].sort((a, b) => a.de - b.de).concat({ de: FECHA, ate: FECHA })) {
+    for (let m = de; m + min <= e.de; m += 30) saida.push(m);
+    de = Math.max(de, e.ate);
+  }
+  return saida;
+}
+function por(evento, recado, foco) {
+  eventos.push(evento); desenhar(recado); if (foco) $('dia').querySelector(`[data-ev="${evento.de}"]`)?.focus({ preventScroll: true });
+}
+function desenhar(recado) {
+  const min = Number(document.querySelector('[name=servico]:checked').value);
+  $('dia').querySelectorAll('.ev').forEach(e => e.remove());
+  const linhas = [...$('meias').children];
+  linhas.forEach((li, i) => { li.firstChild.disabled = !livre(ABRE + i * 30, ABRE + i * 30 + 30); });
+  eventos.sort((a, b) => a.de - b.de).forEach(e => {
+    const b = document.createElement(e.fixo ? 'div' : 'button');
+    b.className = 'ev' + (e.fixo ? ' fixo' : '') + (e.site ? ' site' : '');
+    b.dataset.ev = e.de;
+    b.style.top = (e.de - ABRE) / 30 * 44 + 3 + 'px';
+    b.style.height = (e.ate - e.de) / 30 * 44 - 7 + 'px';
+    if (e.velho) b.style.animation = 'none';
+    e.velho = true;
+    b.append(e.nome);
+    if (!e.fixo) {
+      const s = document.createElement('span'); s.textContent = 'Apagar'; b.append(s);
+      b.type = 'button';
+      b.onclick = () => { eventos = eventos.filter(x => x !== e); desenhar(`A hora das ${hora(e.de)} voltou a ficar livre no site.`); linhas[(e.de - ABRE) / 30].firstChild.focus({ preventScroll: true }); };
+    }
+    $('dia').append(b);
+  });
+  const horas = horasLivres(min);
+  $('horas').replaceChildren(...horas.map(m => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = hora(m);
+    b.onclick = () => { const nome = document.querySelector('[name=servico]:checked').dataset.nome; por({ de: m, ate: m + min, nome, site: true }, `Marcação confirmada para as ${hora(m)}. Já está na agenda da Inês.`); };
+    return b;
+  }));
+  $('recado').classList.toggle('novo', Boolean(recado));
+  $('recado').textContent = recado || (horas.length ? `${horas.length} horas livres para este serviço.` : 'Sem horas livres neste dia. O site mostra outro dia.');
+}
+for (let m = ABRE; m < FECHA; m += 30) {
+  const li = document.createElement('li'), b = document.createElement('button');
+  b.type = 'button'; b.textContent = hora(m); b.setAttribute('aria-label', `Ocupar a agenda às ${hora(m)}`);
+  b.onclick = () => por({ de: m, ate: livre(m, m + 60) ? m + 60 : m + 30, nome: 'Ocupado' }, `As ${hora(m)} desapareceram do site.`, true);
+  li.append(b); $('meias').append(li);
+}
+document.querySelectorAll('[name=servico]').forEach(r => r.addEventListener('change', () => desenhar()));
+desenhar();
+</script>
 
 </body>
 </html>
